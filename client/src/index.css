@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+.placeholder-animate {
+  position: absolute;
+  left: 40px; 
+  top: 20%;                      /* Always stay vertically centered */
+  transform: translateY(0%);     /* Base position */
+  opacity: 0;
+  pointer-events: none;
+  animation: insideSlide 2.1s ease-in-out infinite;
+}
+
+/* Text always stays inside the input */
+@keyframes insideSlide {
+  0% {
+    opacity: 0;
+    transform: translateY(40%);   /* Start from lower inside */
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0%);    /* Center */
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-25%);  /* Slight move up but still inside */
+  }
+  85% {
+    opacity: 0;
+    transform: translateY(-40%);  /* Fade out upward still inside */
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(40%);   /* Restart from bottom */
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.marquee {
+  display: inline-block;
+  white-space: nowrap;
+  padding-left: 100%; /* pushes content off-screen to the right */
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0); /* starts at right (off-screen due to padding-left) */
+  }
+  100% {
+    transform: translateX(-100%); /* moves entire width to the left */
+  }
+}
+
